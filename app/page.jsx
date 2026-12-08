@@ -4,23 +4,22 @@ import AboutSection from "@/components/AboutSection";
 import FeatureCard from "@/components/FeatureCard";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import ContactSection from "@/components/ContactSection";
-import { Box, Sparkles, Gauge } from "lucide-react";
 
 const features = [
   {
     title: "Immersive 3D",
     description: "Interactive WebGL scenes that add depth without getting in the way of your content.",
-    icon: Box,
+    icon: "Box",
   },
   {
     title: "Motion with purpose",
     description: "Thoughtful transitions and micro-interactions that make the experience feel responsive.",
-    icon: Sparkles,
+    icon: "Sparkles",
   },
   {
     title: "Performance minded",
     description: "A responsive foundation designed to keep the experience usable across devices.",
-    icon: Gauge,
+    icon: "Gauge",
   },
 ];
 
