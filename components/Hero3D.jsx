@@ -13,19 +13,18 @@ function FloatingObject() {
 
     const targetX = (state.pointer.y * Math.PI) / 5;
     const targetY = (state.pointer.x * Math.PI) / 5;
+    const idleRotation = state.clock.elapsedTime * 0.18;
 
-    // Keep a gentle idle spin while smoothly following pointer movement.
     meshRef.current.rotation.x = THREE.MathUtils.damp(
       meshRef.current.rotation.x,
       targetX,
       3,
       delta
     );
-    meshRef.current.rotation.y += delta * 0.18;
     meshRef.current.rotation.y = THREE.MathUtils.damp(
       meshRef.current.rotation.y,
-      targetY + meshRef.current.rotation.y,
-      1.5,
+      idleRotation + targetY,
+      3,
       delta
     );
   });
@@ -59,14 +58,7 @@ export default function Hero3D() {
         <directionalLight position={[10, 10, 5]} intensity={1} color="#00f3ff" />
         <pointLight position={[-10, -10, -5]} intensity={0.8} color="#b700ff" />
         <FloatingObject />
-        <Sparkles
-          count={120}
-          scale={11}
-          size={1.6}
-          speed={0.25}
-          opacity={0.3}
-          color="#00f3ff"
-        />
+        <Sparkles count={120} scale={11} size={1.6} speed={0.25} opacity={0.3} color="#00f3ff" />
       </Canvas>
     </div>
   );
