@@ -1,7 +1,19 @@
 "use client";
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+
+const capabilities = [
+  {
+    title: "Spatial experiences",
+    description: "Interactive 3D environments and product stories designed to make complex ideas feel tangible.",
+  },
+  {
+    title: "Human-centered motion",
+    description: "Purposeful animation and responsive interactions that guide visitors without slowing them down.",
+  },
+];
 
 export default function AboutSection() {
   const sectionRef = useRef(null);
@@ -11,56 +23,64 @@ export default function AboutSection() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 70%",
-        end: "bottom 80%",
-        toggleActions: "play none none reverse",
-      }
-    });
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+          toggleActions: "play none none reverse",
+        },
+      });
 
-    tl.fromTo(textRef.current, 
-      { opacity: 0, y: 50 }, 
-      { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-    )
-    .fromTo(cardsRef.current,
-      { opacity: 0, y: 50, rotateX: 15 },
-      { opacity: 1, y: 0, rotateX: 0, duration: 0.8, stagger: 0.2, ease: "back.out(1.7)" },
-      "-=0.5"
-    );
+      timeline
+        .fromTo(textRef.current, { opacity: 0, y: 36 }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+        })
+        .fromTo(cardsRef.current, { opacity: 0, y: 32, rotateX: 10 }, {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.65,
+          stagger: 0.15,
+          ease: "power3.out",
+        }, "-=0.35");
+    }, sectionRef);
 
-    return () => tl.kill();
+    return () => context.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-32 px-6 max-w-7xl mx-auto overflow-hidden perspective-1000">
-      <div ref={textRef} className="max-w-3xl mx-auto text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
-          Redefining <span className="text-neon-cyan">Digital Real Estate</span>
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative mx-auto max-w-7xl overflow-hidden px-6 py-24 md:py-32"
+    >
+      <div ref={textRef} className="mx-auto mb-16 max-w-3xl text-center">
+        <h2 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
+          Redefining <span className="text-neon-cyan">Digital Experiences</span>
         </h2>
-        <p className="text-gray-400 text-lg leading-relaxed">
-          We blend spatial design with neural processing to create environments, not just websites. 
-          Every pixel is calculated; every interaction has weight.
+        <p className="text-lg leading-relaxed text-gray-400">
+          We combine spatial design, interactive technology, and considered motion
+          to create digital experiences that feel as engaging as they look.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {[1, 2].map((item, index) => (
-          <div 
-            key={item}
-            ref={el => cardsRef.current[index] = el}
-            className="glass p-10 rounded-3xl h-64 flex flex-col justify-end relative group overflow-hidden"
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {capabilities.map((item, index) => (
+          <article
+            key={item.title}
+            ref={(element) => { cardsRef.current[index] = element; }}
+            className="glass relative flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl p-8 sm:p-10"
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
-            {/* Abstract Background for the cards */}
-            <div className="absolute inset-0 bg-neon-purple/5 group-hover:scale-110 transition-transform duration-700 ease-out" />
-            
-            <div className="relative z-20">
-              <h3 className="text-2xl font-bold mb-2 text-white">Vision {item}</h3>
-              <p className="text-gray-300">Seamless integration of form and function.</p>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-neon-purple/10 via-transparent to-neon-cyan/5" />
+            <div className="relative z-10">
+              <h3 className="mb-3 text-2xl font-bold text-white">{item.title}</h3>
+              <p className="leading-relaxed text-gray-300">{item.description}</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
